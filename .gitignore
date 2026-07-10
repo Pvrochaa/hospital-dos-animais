@@ -1,0 +1,14 @@
+# Notas internas da agência — NÃO versionar (só no computador local)
+briefing.md
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+
+# Temporários
+*.log
+*.tmp
