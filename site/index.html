@@ -171,18 +171,14 @@
   .service.featured .ic { background: rgba(255,255,255,0.14); color: #fff; }
   .service.featured p { color: #C6DACC; }
 
-  .vets { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .vets { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
   @media (max-width: 900px) { .vets { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .vets { grid-template-columns: 1fr; } }
   .vet { background: var(--surface); border: 1px solid var(--hairline); border-radius: 16px; padding: 24px; }
-  .vet-top { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+  .vet-top { display: flex; gap: 12px; align-items: center; }
   .vet .av { width: 44px; height: 44px; border-radius: 100px; background: var(--brand); color: #fff; display: flex; align-items: center; justify-content: center; font-family: var(--display); font-weight: 700; flex: none; }
   .vet h3 { font-size: 1.05rem; margin: 0; }
   .vet .role { font-size: 0.76rem; color: var(--text-soft); }
-  .vet ul { list-style: none; margin: 0; padding: 0; }
-  .vet li { display: flex; justify-content: space-between; font-size: 0.9rem; border-top: 1px solid var(--hairline); padding: 9px 0; }
-  .vet li b { font-family: var(--display); font-weight: 600; }
-  .vet li span { color: var(--text-soft); font-variant-numeric: tabular-nums; }
 
   .schedule { background: var(--surface-alt); }
   .sched-grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 46px; align-items: center; }
@@ -365,38 +361,18 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="eyebrow">Corpo clínico &amp; horários</p>
-        <h2>Veterinários de confiança, cada um no seu dia.</h2>
-        <p>Consultas com hora marcada. Escolha o melhor dia para o seu pet e agende pelo WhatsApp.</p>
+        <h2>Veterinários de confiança, todos os dias.</h2>
+        <p>Atendemos de segunda a sábado, das 9h às 20h, e domingo das 9h às 14h. Consultas com hora marcada — agende pelo WhatsApp.</p>
       </div>
       <div class="vets">
         <div class="vet">
           <div class="vet-top"><span class="av">M</span><div><h3>Dra. Márcia</h3><span class="role">Atendimento clínico</span></div></div>
-          <ul>
-            <li><b>Segunda</b><span>9h – 20h</span></li>
-            <li><b>Domingo</b><span>9h – 14h</span></li>
-          </ul>
         </div>
         <div class="vet">
-          <div class="vet-top"><span class="av">D</span><div><h3>Dr. Dutra Castro</h3><span class="role">Atendimento clínico</span></div></div>
-          <ul>
-            <li><b>Terça</b><span>8h – 20h</span></li>
-            <li><b>Quinta</b><span>8h – 20h</span></li>
-            <li><b>Sexta</b><span>8h – 20h</span></li>
-          </ul>
-        </div>
-        <div class="vet">
-          <div class="vet-top"><span class="av">C</span><div><h3>Dr. Celso</h3><span class="role">Atendimento clínico</span></div></div>
-          <ul>
-            <li><b>Quinta</b><span>8h – 20h</span></li>
-          </ul>
+          <div class="vet-top"><span class="av">A</span><div><h3>Dr. Alexandre</h3><span class="role">Atendimento clínico</span></div></div>
         </div>
         <div class="vet">
           <div class="vet-top"><span class="av">F</span><div><h3>Dr. Fabiano</h3><span class="role">Atendimento clínico</span></div></div>
-          <ul>
-            <li><b>Terça</b><span>13h – 17h</span></li>
-            <li><b>Sexta</b><span>13h – 17h</span></li>
-            <li><b>Sábado</b><span>10h – 18h</span></li>
-          </ul>
         </div>
       </div>
     </div>
@@ -509,7 +485,7 @@
           </div>
           <div class="info-row">
             <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
-            <div><h4>Horário</h4><p>Atendimento todos os dias · emergência veterinária</p></div>
+            <div><h4>Horário</h4><p>Seg a Sáb 9h–20h · Dom 9h–14h<br>Fora do horário, urgência pelo WhatsApp</p></div>
           </div>
           <div class="info-row">
             <div class="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
