@@ -4,7 +4,7 @@
 > expediente), triar emergências e encaminhar agendamentos sem ninguém precisar
 > digitar tudo do zero toda vez.
 
-Número oficial: **(21) 96642-2178** · Fixo (emergência): (21) 4106-2887
+Número oficial: **(21) 96404-7262** · Fixo (emergência): (21) 4106-2887
 Tom: acolhedor, direto, "tutor de pet" — nada de corporativês. Emojis com moderação (🐾 💚 🚨).
 
 ---
@@ -97,6 +97,6 @@ de atendimento justificar o investimento. Começar simples evita custo e complex
 ## Pendências antes de ativar
 
 - [ ] Confirmar o **horário de expediente** real (pra mensagem de ausência).
-- [ ] Confirmar se o número (21) 96642-2178 é o que recebe os contatos.
+- [ ] Confirmar se o número (21) 96404-7262 é o que recebe os contatos.
 - [ ] Definir quem opera o WhatsApp no dia a dia.
 - [ ] (Opcional) Decidir sobre catálogo de serviços.

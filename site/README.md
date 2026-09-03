@@ -27,13 +27,13 @@ o repositório ao Netlify/Vercel pra deploy automático a cada atualização.
   - Horário de funcionamento (e se é emergência 24h)
   - Nota real do Google (está como "5★")
   - Se atende "outros pets" (aves, roedores, coelhos) — senão, remover o 3º card em `#animais`
-- [ ] **WhatsApp:** número usado é `55 21 96642-2178`. Conferir se é o número que recebe agendamentos.
+- [ ] **WhatsApp:** número usado é `55 21 96404-7262`. Conferir se é o número que recebe agendamentos.
 - [ ] **Domínio:** registrar/apontar o domínio final.
 
 ## Onde editar o quê
 
 Tudo em `index.html`:
-- Número de WhatsApp: buscar por `5521966422178`
+- Número de WhatsApp: buscar por `5521964047262`
 - Endereço: buscar por `Barão de Mesquita`
 - Serviços: seção `id="servicos"`
 - Animais atendidos: seção `id="animais"`
