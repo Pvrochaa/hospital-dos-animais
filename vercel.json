@@ -1,6 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/", "destination": "/site-v2/index.html" }
+    { "source": "/", "destination": "/site-v2/index.html" },
+    { "source": "/servicos", "destination": "/site-v2/servicos.html" },
+    { "source": "/quem-atendemos", "destination": "/site-v2/quem-atendemos.html" },
+    { "source": "/depoimentos", "destination": "/site-v2/depoimentos.html" },
+    { "source": "/duvidas", "destination": "/site-v2/duvidas.html" },
+    { "source": "/contato", "destination": "/site-v2/contato.html" },
+    { "source": "/assets/:path*", "destination": "/site-v2/assets/:path*" }
   ]
 }
