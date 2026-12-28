@@ -1,23 +1,23 @@
-# Hospital dos Animais — Clínica Veterinária
+# Hospital dos Animais
 
-Projeto de presença digital e identidade para o **Hospital dos Animais**, clínica veterinária tradicional na Tijuca, Rio de Janeiro.
+Site do Hospital dos Animais, veterinário na Tijuca, Rio de Janeiro.
+No ar em https://hospital-dos-animais.vercel.app
 
-## Conteúdo
+## Como mexer
 
-- **`site/`** e **`site-v2/`** — versões do site institucional (HTML, deploy via Netlify).
-- **`design-guide.md`** — guia de identidade visual (cores, tipografia, tom).
-- **`identidade-guia.html`** — guia de identidade em formato visual.
-- **`automacao-whatsapp/`** — plano e mensagens prontas para atendimento no WhatsApp.
+- Textos: `fonte/conteudo.mjs` (serviços, fases, avaliações, dúvidas, equipe) e `fonte/construir.mjs` (páginas).
+- Visual e interações: `publico/assets/site.css` e `publico/assets/site.js`.
+- Horário: `fecha()` em `site.js`, mais os textos e o `openingHours` em `construir.mjs`.
+- Guia de urgência ("O que seu pet tem?"): `SINAIS` e `COMIDAS` em `site.js`. Mudança ali precisa do aval dos veterinários.
 
-## Deploy (Vercel)
+Depois de qualquer mudança: `node fonte/construir.mjs`. O push na `main` publica a pasta `publico/` na Vercel.
 
-O `vercel.json` na raiz faz a URL principal (`/`) servir a **versão 2** (`site-v2/`).
-A versão 1 continua acessível em `/site/`. Site estático, sem build — basta conectar
-o repositório ao Vercel para deploy automático a cada push.
+## Outras pastas
 
-## Sobre
+- `site/` e `site-v2/`: versões antigas, fora do ar (os endereços redirecionam).
+- `design-guide.md`, `identidade-guia.html`: identidade visual.
+- `automacao-whatsapp/`: plano e mensagens prontas.
 
-Emergência veterinária, cirurgia, consultas, vacinas, castrações e exames — +50 anos de tradição na Tijuca.
+Fotos dos pets: Unsplash, ilustrativas. Fontes: Fraunces e Plus Jakarta Sans (OFL).
 
----
-Desenvolvido pela Rochaa Agência.
+Desenvolvido por Rochaa Corporation.
