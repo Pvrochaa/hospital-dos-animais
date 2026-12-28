@@ -29,9 +29,9 @@ export const SERVICOS = [
 ];
 
 export const FASES = [
-  { nome: 'Filhote', titulo: 'Os primeiros meses definem muita coisa.', texto: 'É hora de completar as vacinas, controlar vermes e tirar todas as dúvidas de primeira viagem.', itens: ['Vacinas acompanhadas dose a dose.', 'Vermifugação e controle de parasitas.', 'Alimentação, socialização e quando castrar.'] },
-  { nome: 'Adulto', titulo: 'A fase em que é fácil relaxar.', texto: 'E, por isso mesmo, a que mais pede rotina em dia.', itens: ['Check-up periódico e reforço das vacinas.', 'Atenção a peso, dentes, pele e comportamento.', 'Castração e cirurgias eletivas com preparo.'] },
-  { nome: 'Idoso', titulo: 'Não é só ficar mais devagar.', texto: 'Rim, coração, articulações e visão pedem acompanhamento de perto. Mudança pequena em casa vale ser contada.', itens: ['Consultas e exames mais frequentes.', 'Olho na sede, no apetite, no sono e na disposição.', 'Controle da dor crônica e qualidade de vida.'] },
+  { nome: 'Filhote', foto: 'filhote', titulo: 'Os primeiros meses definem muita coisa.', texto: 'É hora de completar as vacinas, controlar vermes e tirar todas as dúvidas de primeira viagem.', itens: ['Vacinas acompanhadas dose a dose.', 'Vermifugação e controle de parasitas.', 'Alimentação, socialização e quando castrar.'] },
+  { nome: 'Adulto', foto: 'adulto', titulo: 'A fase em que é fácil relaxar.', texto: 'E, por isso mesmo, a que mais pede rotina em dia.', itens: ['Check-up periódico e reforço das vacinas.', 'Atenção a peso, dentes, pele e comportamento.', 'Castração e cirurgias eletivas com preparo.'] },
+  { nome: 'Idoso', foto: 'idoso', titulo: 'Não é só ficar mais devagar.', texto: 'Rim, coração, articulações e visão pedem acompanhamento de perto. Mudança pequena em casa vale ser contada.', itens: ['Consultas e exames mais frequentes.', 'Olho na sede, no apetite, no sono e na disposição.', 'Controle da dor crônica e qualidade de vida.'] },
 ];
 
 // Copiadas do perfil do hospital no Google. Não editar o texto.

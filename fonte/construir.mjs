@@ -23,19 +23,27 @@ const icone = {
 
 const btZap = (rotulo, texto, classe = 'bt') => `<a class="${classe}" href="${zap(texto)}" ${FORA}>${classe.startsWith('bt') ? icone.zap : ''}${rotulo}</a>`;
 const btRota = (classe = 'bt vazado') => `<a class="${classe}" href="${ROTA}" ${FORA}>Como chegar</a>`;
-const foto = (n, h, tam, alt, extra = 'loading="lazy"') =>
-  `<img src="/assets/${n}.webp" srcset="/assets/${n}-p.webp 600w, /assets/${n}.webp 1200w" sizes="${tam}" width="1200" height="${h}" alt="${alt}" ${extra}>`;
+const foto = (n, w, h, tam, alt = '', extra = 'loading="lazy"') =>
+  `<img src="/assets/${n}.webp" srcset="/assets/${n}-p.webp ${w / 2}w, /assets/${n}.webp ${w}w" sizes="${tam}" width="${w}" height="${h}" alt="${alt}" ${extra}>`;
+const JA = 'fetchpriority="high"';
 
 /* ---------- blocos ---------- */
 
 const heroHome = `
-<section class="caixa abre">
-  <div class="abre-texto">
-    <h1>Hospital veterinário na Tijuca há&nbsp;mais de 50&nbsp;anos.</h1>
-    <p class="lide">Consultas, exames, ultrassom e cirurgias para cães e gatos. Atendimento todos os dias, por ordem de chegada.</p>
-    <div class="acoes">${btZap('Falar no WhatsApp')}${btRota()}</div>
+<section class="capa" data-capa="cao">
+  <div class="capa-fotos">
+    ${foto('capa-cao', 1500, 1080, '(max-width:900px) 100vw, 66vw', 'Cão ruivo olhando para cima, com a língua de fora', JA)}
+    ${foto('capa-gato', 1500, 1080, '(max-width:900px) 100vw, 66vw', 'Gato ruivo deitado, olhando para cima')}
   </div>
-  <div class="abre-foto">${foto('cuidado', 1200, '(max-width:900px) 100vw, 560px', 'Tutora fazendo carinho em um gato', 'fetchpriority="high"')}</div>
+  <div class="capa-verde"><div class="caixa"><div class="capa-texto">
+    <h1>Cuidando dos cães e gatos da Tijuca há&nbsp;mais de 50&nbsp;anos.</h1>
+    <p class="lide">Consultas, vacinas, exames e cirurgias. É por ordem de chegada, todos os dias da semana.</p>
+    <div class="acoes">${btZap('Falar no WhatsApp', undefined, 'bt claro')}${btRota('bt contorno')}</div>
+  </div></div></div>
+  <div class="capa-troca" role="group" aria-label="Seu pet é">
+    <label><input type="radio" name="pet-capa" data-pet value="cao" checked><span>Cão</span></label>
+    <label><input type="radio" name="pet-capa" data-pet value="gato"><span>Gato</span></label>
+  </div>
 </section>
 <div class="caixa"><dl class="faixa">
   <div><dt>Hoje</dt><dd data-status><span>Seg a sáb 9h às 20h, dom 9h às 14h</span></dd></div>
@@ -46,19 +54,19 @@ const heroHome = `
 
 const servicosHome = `
 <section class="bloco" id="servicos"><div class="caixa">
-  <div class="cab"><h2>Serviços</h2><p>Consulta, diagnóstico e cirurgia no mesmo endereço, com a mesma equipe acompanhando o caso.</p></div>
-  <div class="grade">${SERVICOS.map((s) => `<a href="/servicos#${s.id}"><h3>${s.nome}</h3><p>${s.curto}</p></a>`).join('')}</div>
+  <div class="cab"><h2>Tudo o que seu pet precisa, no mesmo lugar</h2></div>
+  <div class="grade">${SERVICOS.map((s) => `<a href="/servicos#${s.id}"><div class="moldura">${foto(s.id, 960, 720, '(max-width:900px) 45vw, 370px')}</div><h3>${s.nome}</h3><p>${s.curto}</p></a>`).join('')}</div>
 </div></section>`;
 
 const guia = `
-<section class="bloco cinza" id="sintomas"><div class="caixa">
-  <div class="cab"><h2>É urgente?</h2><p>Escolha o que está acontecendo com o seu pet e veja com que pressa trazer.</p></div>
+<section class="bloco salvia" id="sintomas"><div class="caixa">
+  <div class="cab"><h2>Seu pet não está bem?</h2><p>Toque no que está acontecendo e veja com que pressa trazer.</p></div>
   <div class="guia" data-guia>
     <div>
       <form class="quem" data-quem>
-        <fieldset><legend>Seu pet é</legend><div class="troca">
-          <label><input type="radio" name="especie" value="cao" checked><span>Cão</span></label>
-          <label><input type="radio" name="especie" value="gato"><span>Gato</span></label>
+        <fieldset><legend>Seu pet é</legend><div class="rostos">
+          <label><input type="radio" name="especie" data-pet value="cao" checked><span>${foto('rosto-cao', 240, 240, '64px')}Cão</span></label>
+          <label><input type="radio" name="especie" data-pet value="gato"><span>${foto('rosto-gato', 240, 240, '64px')}Gato</span></label>
         </div></fieldset>
         <label class="campo"><span>Nome dele (opcional)</span><input type="text" data-campo-nome maxlength="18" autocomplete="off"></label>
       </form>
@@ -92,29 +100,36 @@ const visita = `
       <li><b>O veterinário examina e explica.</b> Se for preciso exame ou ultrassom, é feito aqui.</li>
       <li><b>Você sai com a orientação completa.</b> Tratamento, receita quando houver e data do retorno.</li>
     </ol>
-    <div class="visita-foto">${foto('colo', 900, '(max-width:900px) 100vw, 620px', 'Gato no colo da tutora')}</div>
+    <div class="visita-foto">${foto('familia', 960, 720, '(max-width:900px) 100vw, 620px', 'Casal na janela com o cachorro')}</div>
   </div>
   <div>${horarios}${equipe}</div>
 </div></section>`;
 
 const falas = `<div class="falas">${AVALIACOES.map((a) => `<figure><blockquote>${a.texto}</blockquote><figcaption><b>${a.nome}</b>Avaliação no Google, 5 estrelas</figcaption></figure>`).join('')}</div>`;
 
+const [destaque, ...outras] = AVALIACOES;
 const avaliacoes = `
-<section class="bloco cinza"><div class="caixa">
-  <div class="cab"><h2>O que dizem os tutores</h2></div>
-  ${falas}
+<section class="fala">
+  <div class="fala-foto">${foto('fala', 1200, 800, '(max-width:900px) 100vw, 55vw', 'Cão de pelo longo ao ar livre')}</div>
+  <div class="fala-verde"><div class="caixa"><figure>
+    <blockquote>${destaque.texto}</blockquote>
+    <figcaption><b>${destaque.nome}</b>Avaliação no Google, 5 estrelas</figcaption>
+  </figure></div></div>
+</section>
+<section class="bloco"><div class="caixa">
+  <div class="falas duas">${outras.map((a) => `<figure><blockquote>${a.texto}</blockquote><figcaption><b>${a.nome}</b>Avaliação no Google, 5 estrelas</figcaption></figure>`).join('')}</div>
   <p><a class="link" href="${PERFIL}" ${FORA}>Ver avaliações no Google</a></p>
 </div></section>`;
 
 const marcar = `
-<section class="bloco" id="agendar"><div class="caixa marcar">
+<section class="bloco salvia" id="agendar"><div class="caixa marcar">
   <div class="cab"><h2>Prefere combinar antes?</h2><p>Alguns serviços podem ser marcados. Preencha e envie: a equipe confirma pelo WhatsApp.</p></div>
   <form data-marcar>
     <fieldset><legend>Serviço</legend><div class="chips">
       ${['Consulta', 'Vacina', 'Exame', 'Ultrassom', 'Castração', 'Cirurgia'].map((s, i) => `<label><input type="radio" name="servico" value="${s}"${i === 0 ? ' checked' : ''}><span>${s}</span></label>`).join('')}
     </div></fieldset>
     <fieldset><legend>Pet</legend><div class="chips">
-      <label><input type="radio" name="especie-m" value="cao" checked><span>Cão</span></label><label><input type="radio" name="especie-m" value="gato"><span>Gato</span></label>
+      <label><input type="radio" name="especie-m" data-pet value="cao" checked><span>Cão</span></label><label><input type="radio" name="especie-m" data-pet value="gato"><span>Gato</span></label>
     </div></fieldset>
     <fieldset><legend>Dia</legend><div class="chips" data-dias><label><input type="radio" name="dia" value="" checked><span>O quanto antes</span></label></div></fieldset>
     <div class="campos">
@@ -127,7 +142,7 @@ const marcar = `
 </div></section>`;
 
 const onde = `
-<section class="bloco cinza" id="contato"><div class="caixa onde">
+<section class="bloco" id="contato"><div class="caixa onde">
   <div>
     <h2>Rua Barão de Mesquita, 408</h2>
     <p class="lide">Tijuca, Rio de Janeiro</p>
@@ -142,11 +157,14 @@ const onde = `
   <div class="mapa"><iframe src="${MAPA}" title="Mapa: Rua Barão de Mesquita, 408, Tijuca" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
 </div></section>`;
 
-const topoPagina = (titulo, texto, img = '') => `
-<section class="caixa topo-pag${img ? ' com-foto' : ''}"><div><h1>${titulo}</h1><p class="lide">${texto}</p></div>${img}</section>`;
+const topoPagina = (titulo, texto, img, alt) => `
+<section class="topo-pag">
+  <div class="topo-foto">${foto(img, 1200, 800, '(max-width:900px) 100vw, 55vw', alt, JA)}</div>
+  <div class="topo-verde"><div class="caixa"><div><h1>${titulo}</h1><p class="lide">${texto}</p></div></div></div>
+</section>`;
 
 const chamada = `
-<section class="bloco cinza chamada"><div class="caixa"><div><h2>Precisa de atendimento?</h2><p>Venha no horário de funcionamento ou fale com a equipe.</p></div><div class="acoes">${btZap('Falar no WhatsApp')}${btRota()}</div></div></section>`;
+<section class="bloco salvia chamada"><div class="caixa"><div><h2>Traga seu pet</h2><p>Não precisa marcar. Se for urgente, avise que está a caminho.</p></div><div class="acoes">${btZap('Falar no WhatsApp')}${btRota()}</div></div></section>`;
 
 const itens = (l) => `<ul class="itens">${l.map((t) => `<li>${t}</li>`).join('')}</ul>`;
 
@@ -169,24 +187,24 @@ const PAGINAS = [
     dados: negocio, corpo: heroHome + servicosHome + guia + visita + avaliacoes + marcar + onde },
   { arq: 'servicos', url: '/servicos', titulo: 'Serviços veterinários na Tijuca | Hospital dos Animais',
     desc: 'Consultas, cirurgias, vacinas, exames laboratoriais, ultrassom e castração para cães e gatos na Tijuca, RJ.',
-    corpo: topoPagina('Serviços', 'Consulta, exame, imagem e cirurgia no mesmo lugar, com a mesma equipe acompanhando o caso.', foto('recuperacao', 900, '(max-width:900px) 100vw, 560px', 'Cão usando colar de proteção depois de um procedimento', 'fetchpriority="high"'))
-      + `<section class="bloco"><div class="caixa pag-serv"><nav class="indice" aria-label="Serviços">${SERVICOS.map((s) => `<a href="#${s.id}">${s.nome}</a>`).join('')}</nav><div>${SERVICOS.map((s) => `<article id="${s.id}"><h2>${s.nome}</h2><p>${s.longo}</p>${itens(s.itens)}${btZap(s.botao, s.zap, 'link')}</article>`).join('')}</div></div></section>` + chamada },
+    corpo: topoPagina('Serviços', 'Consulta, exame, imagem e cirurgia no mesmo lugar, com a mesma equipe acompanhando o caso.', 'topo-servicos', 'Beagle olhando para a câmera')
+      + `<section class="bloco"><div class="caixa pag-serv"><div>${SERVICOS.map((s) => `<article id="${s.id}">${foto(s.id, 960, 720, '(max-width:900px) 100vw, 480px')}<div><h2>${s.nome}</h2><p>${s.longo}</p>${itens(s.itens)}${btZap(s.botao, s.zap, 'link')}</div></article>`).join('')}</div></div></section>` + chamada },
   { arq: 'quem-atendemos', url: '/quem-atendemos', titulo: 'Cães e gatos de todas as idades | Hospital dos Animais, Tijuca',
     desc: 'Atendimento veterinário para cães e gatos de todas as raças e idades na Tijuca: filhotes, adultos e idosos.',
-    corpo: topoPagina('Cães e gatos de todas as idades', 'Atendemos todas as raças e portes. O acompanhamento muda conforme a fase da vida.', foto('juntos', 900, '(max-width:900px) 100vw, 560px', 'Gato e cão deitados lado a lado na grama', 'fetchpriority="high"'))
-      + `<section class="bloco"><div class="caixa"><div class="cab"><h2>O que acompanhar em cada fase</h2></div><div class="fases" data-fases><div class="abas" role="tablist" aria-label="Fase da vida">${FASES.map((f, i) => `<button type="button" role="tab" id="aba-${i}" aria-controls="fase-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${f.nome}</button>`).join('')}</div>${FASES.map((f, i) => `<div role="tabpanel" id="fase-${i}" aria-labelledby="aba-${i}"><h3>${f.titulo}</h3><p>${f.texto}</p>${itens(f.itens)}</div>`).join('')}</div></div></section>
-      <section class="bloco cinza"><div class="caixa dupla"><div><h2>Cães</h2><p>De filhotes na primeira vacina a idosos em acompanhamento. Cada porte e cada raça envelhece de um jeito, e isso muda o que a gente procura na consulta.</p></div><div><h2>Gatos</h2><p>Gato estressado esconde sintoma, e esconde bem. Por isso o manejo é calmo e a atenção vai para os sinais discretos.</p></div></div><div class="caixa"><p class="nota"><b>É outra espécie?</b> Nosso foco são cães e gatos. Antes de trazer uma ave, um roedor ou um réptil, <a href="${zap('Olá! Meu pet não é cão nem gato. Vocês atendem? É um(a): ')}" ${FORA}>pergunte no WhatsApp</a> se conseguimos atender.</p>${equipe}</div></section>` },
+    corpo: topoPagina('Cães e gatos de todas as idades', 'Atendemos todas as raças e portes. O acompanhamento muda conforme a fase da vida.', 'topo-pets', 'Gato e cão deitados lado a lado na grama')
+      + `<section class="bloco"><div class="caixa"><div class="cab"><h2>O que acompanhar em cada fase</h2></div><div class="fases" data-fases><div class="abas" role="tablist" aria-label="Fase da vida">${FASES.map((f, i) => `<button type="button" role="tab" id="aba-${i}" aria-controls="fase-${i}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}>${f.nome}</button>`).join('')}</div>${FASES.map((f, i) => `<div role="tabpanel" id="fase-${i}" aria-labelledby="aba-${i}">${foto(f.foto, 960, 720, '(max-width:900px) 100vw, 540px')}<div><h3>${f.titulo}</h3><p>${f.texto}</p>${itens(f.itens)}</div></div>`).join('')}</div></div></section>
+      <section class="bloco salvia"><div class="caixa dupla"><div><h2>Cães</h2><p>De filhotes na primeira vacina a idosos em acompanhamento. Cada porte e cada raça envelhece de um jeito, e isso muda o que a gente procura na consulta.</p></div><div><h2>Gatos</h2><p>Gato estressado esconde sintoma, e esconde bem. Por isso o manejo é calmo e a atenção vai para os sinais discretos.</p></div></div><div class="caixa"><p class="nota"><b>É outra espécie?</b> Nosso foco são cães e gatos. Antes de trazer uma ave, um roedor ou um réptil, <a href="${zap('Olá! Meu pet não é cão nem gato. Vocês atendem? É um(a): ')}" ${FORA}>pergunte no WhatsApp</a> se conseguimos atender.</p>${equipe}</div></section>` },
   { arq: 'depoimentos', url: '/depoimentos', titulo: 'Avaliações de tutores | Hospital dos Animais, Tijuca',
     desc: 'O que os tutores dizem do Hospital dos Animais, veterinário na Tijuca, em avaliações publicadas no Google.',
-    corpo: topoPagina('O que dizem os tutores', 'Avaliações publicadas no Google, reproduzidas como foram escritas.')
+    corpo: topoPagina('O que dizem os tutores', 'Avaliações publicadas no Google, reproduzidas como foram escritas.', 'topo-tutores', 'Gato rajado deitado no sofá')
       + `<section class="bloco"><div class="caixa">${falas}<div class="nota"><p><b>Já trouxe seu pet aqui?</b> Sua avaliação ajuda outros tutores da Tijuca a escolher.</p><a class="bt" href="${PERFIL}" ${FORA}>Avaliar no Google</a></div></div></section>` + chamada },
   { arq: 'duvidas', url: '/duvidas', titulo: 'Dúvidas frequentes | Hospital dos Animais, Tijuca', dados: faq,
     desc: 'Horário, ordem de chegada, emergência, exames, castração e o que levar na consulta: respostas do Hospital dos Animais.',
-    corpo: topoPagina('Dúvidas frequentes', 'Horário, urgência, exames, valores e o que levar na consulta.')
+    corpo: topoPagina('Dúvidas frequentes', 'Horário, urgência, exames, valores e o que levar na consulta.', 'topo-duvidas', 'Cão preto e branco na calçada')
       + `<section class="bloco"><div class="caixa estreita"><label class="busca"><span>Buscar uma dúvida</span><input type="search" data-busca placeholder="Ex.: jejum, castrar, emergência"></label><p class="vazio" data-vazio hidden>Nada por aqui. <a href="${zap('Olá! Tenho uma dúvida: ')}" ${FORA}>Pergunte no WhatsApp</a>.</p>${DUVIDAS.map((g) => `<div class="grupo" data-grupo><h2>${g.nome}</h2><div class="lista">${g.itens.map(([q, a]) => `<details><summary>${q}</summary><div>${a}</div></details>`).join('')}</div></div>`).join('')}</div></section>` + chamada },
   { arq: 'contato', url: '/contato', titulo: 'Contato e horário | Hospital dos Animais, Tijuca',
     desc: 'Rua Barão de Mesquita, 408, Tijuca. Segunda a sábado das 9h às 20h, domingo das 9h às 14h. WhatsApp (21) 96404-7262.',
-    corpo: topoPagina('Contato', 'O atendimento é por ordem de chegada. Se for urgente, avise que está a caminho.')
+    corpo: topoPagina('Contato', 'O atendimento é por ordem de chegada. Se for urgente, avise que está a caminho.', 'topo-contato', 'Dois cães correndo em uma estrada de terra')
       + onde + `<section class="bloco"><div class="caixa dupla"><div>${horarios}</div><div><h2>Antes de sair de casa</h2>${itens(['<b>Leve a carteira de vacinação</b> e exames anteriores, se tiver.', '<b>Anote o que mudou:</b> quando começou, o que ele comeu, como estão o xixi e o cocô.', '<b>Cão na guia, gato na caixa de transporte</b> fechada.', '<b>É urgente?</b> Avise no WhatsApp que está a caminho.'])}</div></div></section>` + marcar },
 ];
 
@@ -200,7 +218,7 @@ const pagina = (p) => `<!doctype html>
 <title>${p.titulo}</title>
 <meta name="description" content="${p.desc}">
 <link rel="canonical" href="${SITE}${p.url}">
-<meta name="theme-color" content="#FFFFFF">
+<meta name="theme-color" content="#1F5A4E">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Hospital dos Animais">
@@ -213,6 +231,7 @@ const pagina = (p) => `<!doctype html>
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/logo-cor.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/icone-180.png">
+<link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/hanken.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${versao('site.css')}">
 <script src="${versao('site.js')}" defer></script>${p.dados ? `\n<script type="application/ld+json">${JSON.stringify(p.dados)}</script>` : ''}
@@ -220,14 +239,14 @@ const pagina = (p) => `<!doctype html>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo"><div class="caixa">
-  <a class="marca" href="/"><img src="/assets/logo-cor.svg" width="40" height="39" alt=""><span>Hospital dos Animais</span></a>
+  <a class="marca" href="/"><img src="/assets/logo-cor.svg" width="54" height="52" alt=""><span>Hospital dos Animais</span></a>
   <button class="abrir" type="button" aria-expanded="false" aria-controls="menu" data-menu>Menu</button>
   <nav id="menu" aria-label="Principal">${MENU.map(([u, n]) => `<a href="${u}"${u === p.url ? ' aria-current="page"' : ''}>${n}</a>`).join('')}<a class="tel" href="tel:+552141062887">(21) 4106-2887</a>${btZap('WhatsApp', undefined, 'bt menor')}</nav>
 </div></header>
 <main id="conteudo">${p.corpo}</main>
 <footer class="rodape"><div class="caixa">
   <div class="rodape-grade">
-    <div class="rodape-marca"><img src="/assets/logo-branca.svg" width="56" height="54" alt="" loading="lazy"><p><b>Hospital dos Animais</b><br>Na Tijuca há mais de 50 anos</p></div>
+    <div class="rodape-marca"><img src="/assets/logo-branca.svg" width="132" height="128" alt="" loading="lazy"><p><b>Hospital dos Animais</b><br>Na Tijuca há mais de 50 anos</p></div>
     <nav aria-label="Rodapé">${MENU.map(([u, n]) => `<a href="${u}">${n}</a>`).join('')}<a href="/depoimentos">Avaliações</a></nav>
     <address>Rua Barão de Mesquita, 408<br>Tijuca, Rio de Janeiro<br><a href="${zap()}" ${FORA}>WhatsApp (21) 96404-7262</a><br><a href="tel:+552141062887">Telefone (21) 4106-2887</a></address>
   </div>
@@ -239,7 +258,7 @@ const pagina = (p) => `<!doctype html>
 `;
 
 for (const p of PAGINAS) writeFileSync(new URL(p.arq + '.html', saida), pagina(p));
-writeFileSync(new URL('404.html', saida), pagina({ url: '/', titulo: 'Página não encontrada | Hospital dos Animais', desc: 'Página não encontrada.', corpo: topoPagina('Página não encontrada', 'O endereço não existe ou mudou. <a href="/">Voltar ao início</a>') }).replace(/<link rel="canonical"[^>]+>/, '<meta name="robots" content="noindex">'));
+writeFileSync(new URL('404.html', saida), pagina({ url: '/', titulo: 'Página não encontrada | Hospital dos Animais', desc: 'Página não encontrada.', corpo: topoPagina('Página não encontrada', 'O endereço não existe ou mudou. <a href="/">Voltar ao início</a>', 'topo-duvidas', '') }).replace(/<link rel="canonical"[^>]+>/, '<meta name="robots" content="noindex">'));
 writeFileSync(new URL('robots.txt', saida), `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`);
 writeFileSync(new URL('sitemap.xml', saida), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${PAGINAS.map((p) => `<url><loc>${SITE}${p.url}</loc></url>`).join('')}</urlset>\n`);
 console.log('ok', PAGINAS.length, 'páginas');

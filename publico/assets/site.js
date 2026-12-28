@@ -58,13 +58,15 @@
   const ouvintes = [];
   const mudou = () => {
     $$('[data-campo-nome]').forEach((e) => { if (e !== document.activeElement) e.value = pet.nome; });
-    $$('input[name="especie"],input[name="especie-m"]').forEach((e) => { e.checked = e.value === pet.especie; });
+    $$('input[data-pet]').forEach((e) => { e.checked = e.value === pet.especie; });
+    const capa = $('[data-capa]');
+    if (capa) capa.dataset.capa = pet.especie;
     ouvintes.forEach((f) => f());
   };
   const escolhe = (especie) => {
     if (pet.especie !== especie) { pet.especie = especie; mudou(); }
   };
-  document.addEventListener('change', (e) => { if (e.target.matches('input[name="especie"],input[name="especie-m"]')) escolhe(e.target.value); });
+  document.addEventListener('change', (e) => { if (e.target.matches('input[data-pet]')) escolhe(e.target.value); });
   document.addEventListener('input', (e) => {
     if (!e.target.matches('[data-campo-nome]')) return;
     const n = e.target.value.trim().replace(/\s+/g, ' ');
