@@ -30,26 +30,17 @@
   };
   const situacao = () => {
     const { data, hora } = noRio(), d = data.getDay();
-    if (feriado(data)) return { classe: '', aberto: null, texto: 'Data especial: confirme o horário no WhatsApp' };
-    if (hora >= 9 && hora < fecha(d)) return { classe: 'aberto', aberto: true, texto: `Aberto agora, até as ${fecha(d)}h` };
+    if (feriado(data)) return { classe: '', aberto: null, texto: 'Confirme o horário de hoje' };
+    if (hora >= 9 && hora < fecha(d)) return { classe: 'aberto', aberto: true, texto: `Aberto até ${fecha(d)}h` };
     const hoje = hora < 9;
     const amanha = new Date(data); amanha.setDate(amanha.getDate() + 1);
     const volta = hoje ? 'hoje às 9h' : feriado(amanha) ? null : 'amanhã às 9h';
-    return { classe: 'fechado', aberto: false, volta, texto: volta ? `Fechado agora. Abre ${volta}` : 'Fechado agora. Amanhã o horário pode mudar: confirme no WhatsApp' };
+    return { classe: 'fechado', aberto: false, volta, texto: volta ? `Fechado, abre ${volta}` : 'Fechado. Confirme o horário de amanhã' };
   };
   const atualizaHorario = () => {
-    const s = situacao(), { data, hora } = noRio();
+    const s = situacao(), { data } = noRio();
     $$('[data-status]').forEach((e) => { e.classList.remove('aberto', 'fechado'); if (s.classe) e.classList.add(s.classe); $('span', e).textContent = s.texto; });
-    $$('[data-dia]').forEach((e) => {
-      const hoje = +e.dataset.dia === data.getDay();
-      e.classList.toggle('hoje', hoje);
-      $('em', e)?.remove();
-      if (hoje && hora >= 9 && hora <= 20) {
-        const m = el('em'), pos = ((hora - 9) / 11) * 100 + '%';
-        m.style.top = pos; m.style.setProperty('--agora', pos);
-        $('.trilho', e).append(m);
-      }
-    });
+    $$('[data-dia]').forEach((e) => e.classList.toggle('hoje', +e.dataset.dia === data.getDay()));
   };
   atualizaHorario();
   setInterval(atualizaHorario, 60000);
@@ -64,19 +55,14 @@
   /* ---------- o pet escolhido vale para a página toda ---------- */
   const pet = { especie: 'cao', nome: '' };
   const bicho = () => (pet.especie === 'cao' ? 'meu cão' : 'meu gato');
-  const palco = $('[data-palco]');
   const ouvintes = [];
   const mudou = () => {
-    $$('[data-nome]').forEach((e) => { e.textContent = pet.nome || e.dataset.nome; });
     $$('[data-campo-nome]').forEach((e) => { if (e !== document.activeElement) e.value = pet.nome; });
     $$('input[name="especie"],input[name="especie-m"]').forEach((e) => { e.checked = e.value === pet.especie; });
-    if (palco) palco.dataset.ativo = pet.especie;
     ouvintes.forEach((f) => f());
   };
   const escolhe = (especie) => {
     if (pet.especie !== especie) { pet.especie = especie; mudou(); }
-    const linha = palco && $('.ecg', palco);
-    if (linha) { linha.style.animation = 'none'; linha.getBoundingClientRect(); linha.style.animation = ''; }
   };
   document.addEventListener('change', (e) => { if (e.target.matches('input[name="especie"],input[name="especie-m"]')) escolhe(e.target.value); });
   document.addEventListener('input', (e) => {
@@ -85,20 +71,11 @@
     pet.nome = n && n[0].toUpperCase() + n.slice(1);
     mudou();
   });
-  $('[data-quem]')?.addEventListener('submit', (e) => { e.preventDefault(); $('#sintomas').scrollIntoView(); });
-  if (palco) {
-    $$('.pet', palco).forEach((b) => b.addEventListener('click', () => escolhe(b.dataset.especie)));
-    if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) {
-      $('.abre').addEventListener('pointermove', (e) => {
-        palco.style.setProperty('--mx', (e.clientX / innerWidth - 0.5) * 2);
-        palco.style.setProperty('--my', (e.clientY / innerHeight - 0.5) * 1.2);
-      });
-    }
-  }
+  $('[data-quem]')?.addEventListener('submit', (e) => e.preventDefault());
 
   /* ---------- guia de urgência ----------
      Base: posts aprovados do hospital. Qualquer mudança aqui deve passar pelos veterinários. */
-  const NIVEL = { agora: 'Não espere. Venha agora.', hoje: 'Venha hoje.', dias: 'Vale uma consulta nos próximos dias.', rotina: 'Sem pressa. Venha quando puder.' };
+  const NIVEL = { agora: ['Urgente', 'Venha agora.'], hoje: ['Atenção', 'Venha hoje.'], dias: ['Consulta', 'Traga nos próximos dias.'], rotina: ['Rotina', 'Venha quando puder.'] };
   const COMIDAS = {
     Chocolate: 'Quanto mais amargo, pior. Pode causar vômito, tremores e arritmia.',
     'Uva ou passa': 'Pode causar insuficiência renal em cães, mesmo em pouca quantidade.',
@@ -138,7 +115,7 @@
     const mostra = (s, comida) => {
       const st = situacao(), quem = pet.nome ? `${bicho()}, ${pet.nome},` : bicho();
       caixa.className = 'resposta ' + s.n;
-      const partes = [el('h3', {}, NIVEL[s.n]), el('p', {}, comida ? COMIDAS[comida] + ' ' + s.t : s.t)];
+      const partes = [el('p', { class: 'nivel' }, NIVEL[s.n][0]), el('h3', {}, NIVEL[s.n][1]), el('p', {}, comida ? COMIDAS[comida] + ' ' + s.t : s.t)];
       if (s.comidas) {
         const c = el('div', { class: 'comidas', role: 'group', 'aria-label': 'O que ele comeu' });
         Object.keys(COMIDAS).forEach((k) => {
@@ -159,9 +136,9 @@
       const msg = `Olá! ${quem[0].toUpperCase() + quem.slice(1)} ${oque}. ${grave && st.aberto ? 'É urgente, estou a caminho.' : 'Podem me orientar?'}`;
       const zap = link('bt', ZAP + encodeURIComponent(msg), grave && st.aberto ? 'Avisar que estou indo' : 'Mandar no WhatsApp', true);
       if (grave && st.aberto === false) {
-        zap.className = 'bt vazado claro';
+        zap.className = 'bt vazado';
         acoes.append(link('bt', 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('veterinário 24 horas perto de mim'), 'Achar plantão 24h', true), zap);
-      } else acoes.append(zap, link('bt vazado claro', 'tel:+552141062887', 'Ligar'));
+      } else acoes.append(zap, link('bt vazado', 'tel:+552141062887', 'Ligar'));
       partes.push(acoes);
       caixa.replaceChildren(...partes);
       caixa.classList.remove('muda'); caixa.getBoundingClientRect(); caixa.classList.add('muda');
