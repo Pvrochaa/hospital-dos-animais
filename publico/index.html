@@ -21,8 +21,8 @@
 <link rel="apple-touch-icon" href="/assets/icone-180.png">
 <link rel="preload" href="/assets/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/hanken.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/site.css?v=80983f72">
-<script src="/assets/site.js?v=520ecab0" defer></script>
+<link rel="stylesheet" href="/assets/site.css?v=6740a9cf">
+<script src="/assets/site.js?v=75e17d7b" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"VeterinaryCare","name":"Hospital dos Animais","url":"https://hospital-dos-animais.vercel.app/","image":"https://hospital-dos-animais.vercel.app/assets/og.jpg","logo":"https://hospital-dos-animais.vercel.app/assets/icone-512.png","telephone":"+55 21 4106-2887","address":{"@type":"PostalAddress","streetAddress":"Rua Barão de Mesquita, 408","addressLocality":"Rio de Janeiro","addressRegion":"RJ","addressCountry":"BR"},"areaServed":"Tijuca, Rio de Janeiro","sameAs":["https://instagram.com/ha.hospitaldosanimais"],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"20:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"09:00","closes":"14:00"}]}</script>
 </head>
 <body>
@@ -108,22 +108,31 @@
   <div class="falas duas"><figure><blockquote>Atendimento excepcional. Desde a recepção até os cuidados veterinários, toda a equipe demonstrou profissionalismo, carinho e dedicação com meus pets.</blockquote><figcaption><b>Tony</b>Avaliação no Google, 5 estrelas</figcaption></figure><figure><blockquote>Dr. Fabiano maravilhoso! Todos da equipe são muito bons, o anestesista, total confiabilidade. Super recomendo!</blockquote><figcaption><b>Eliane Carvalho</b>Avaliação no Google, 5 estrelas</figcaption></figure></div>
   <p><a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Hospital+dos+Animais+Rua+Bar%C3%A3o+de+Mesquita+408+Tijuca+Rio+de+Janeiro" target="_blank" rel="noopener">Ver avaliações no Google</a></p>
 </div></section>
-<section class="bloco salvia" id="agendar"><div class="caixa marcar">
-  <div class="cab"><h2>Prefere combinar antes?</h2><p>Alguns serviços podem ser marcados. Preencha e envie: a equipe confirma pelo WhatsApp.</p></div>
-  <form data-marcar>
-    <fieldset><legend>Serviço</legend><div class="chips">
-      <label><input type="radio" name="servico" value="Consulta" checked><span>Consulta</span></label><label><input type="radio" name="servico" value="Vacina"><span>Vacina</span></label><label><input type="radio" name="servico" value="Exame"><span>Exame</span></label><label><input type="radio" name="servico" value="Ultrassom"><span>Ultrassom</span></label><label><input type="radio" name="servico" value="Castração"><span>Castração</span></label><label><input type="radio" name="servico" value="Cirurgia"><span>Cirurgia</span></label>
-    </div></fieldset>
-    <fieldset><legend>Pet</legend><div class="chips">
-      <label><input type="radio" name="especie-m" data-pet value="cao" checked><span>Cão</span></label><label><input type="radio" name="especie-m" data-pet value="gato"><span>Gato</span></label>
-    </div></fieldset>
-    <fieldset><legend>Dia</legend><div class="chips" data-dias><label><input type="radio" name="dia" value="" checked><span>O quanto antes</span></label></div></fieldset>
-    <div class="campos">
-      <label class="campo"><span>Nome do pet</span><input type="text" data-campo-nome maxlength="18" autocomplete="off"></label>
-      <label class="campo"><span>Seu nome</span><input type="text" name="tutor" maxlength="40" autocomplete="name"></label>
+<section class="bloco salvia" id="agendar"><div class="caixa">
+  <div class="cab"><h2>Prefere deixar marcado?</h2><p>Não é obrigatório, o atendimento é por ordem de chegada. Se quiser combinar antes, escolha abaixo e a equipe confirma.</p></div>
+  <form class="marcar" data-marcar>
+    <div class="marcar-campos">
+      <fieldset><legend>O que ele precisa?</legend><div class="opcoes tres">
+        <label><input type="radio" name="servico" value="Consulta" checked><span>Consulta</span></label><label><input type="radio" name="servico" value="Vacina"><span>Vacina</span></label><label><input type="radio" name="servico" value="Exame"><span>Exame</span></label><label><input type="radio" name="servico" value="Ultrassom"><span>Ultrassom</span></label><label><input type="radio" name="servico" value="Castração"><span>Castração</span></label><label><input type="radio" name="servico" value="Cirurgia"><span>Cirurgia</span></label>
+      </div></fieldset>
+      <fieldset><legend>Quem vem?</legend><div class="rostos">
+        <label><input type="radio" name="especie-m" data-pet value="cao" checked><span><img src="/assets/rosto-cao.webp" srcset="/assets/rosto-cao-p.webp 120w, /assets/rosto-cao.webp 240w" sizes="64px" width="240" height="240" alt="" loading="lazy">Cão</span></label>
+        <label><input type="radio" name="especie-m" data-pet value="gato"><span><img src="/assets/rosto-gato.webp" srcset="/assets/rosto-gato-p.webp 120w, /assets/rosto-gato.webp 240w" sizes="64px" width="240" height="240" alt="" loading="lazy">Gato</span></label>
+      </div></fieldset>
+      <fieldset><legend>Qual dia é melhor?</legend><div class="opcoes dias" data-dias><label class="logo"><input type="radio" name="dia" value="" checked><span>O quanto antes</span></label></div></fieldset>
+      <div class="campos">
+        <label class="campo"><span>Nome do pet</span><input type="text" data-campo-nome maxlength="18" autocomplete="off"></label>
+        <label class="campo"><span>Seu nome</span><input type="text" name="tutor" maxlength="40" autocomplete="name"></label>
+      </div>
     </div>
-    <div class="previa"><span>Mensagem que será enviada</span><p data-previa>Olá! Gostaria de marcar uma consulta para o meu cão.</p></div>
-    <button class="bt" type="submit"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l1.9.9c.3.2.4.3.5.4.1.3.1.9-.2 1.5Z"/></svg>Enviar pelo WhatsApp</button>
+    <div class="pedido" data-pedido="cao">
+      <div class="pedido-fotos"><img src="/assets/marcar-cao.webp" srcset="/assets/marcar-cao-p.webp 450w, /assets/marcar-cao.webp 900w" sizes="(max-width:900px) 100vw, 420px" width="900" height="900" alt="" loading="lazy"><img src="/assets/marcar-gato.webp" srcset="/assets/marcar-gato-p.webp 450w, /assets/marcar-gato.webp 900w" sizes="(max-width:900px) 100vw, 420px" width="900" height="900" alt="" loading="lazy"></div>
+      <div class="pedido-verde">
+        <div aria-live="polite"><h3 data-resumo>Consulta para o seu cão</h3><p data-resumo-dia>O quanto antes</p></div>
+        <button class="bt claro" type="submit"><svg class="i" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.5A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .1-1.7-.1-.4-.1-.9-.3-1.6-.6-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .5l-.4.6c-.2.2-.3.4-.1.7.2.3.9 1.4 1.9 2.3 1.3 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l.9-1c.2-.2.4-.2.6-.1l1.9.9c.3.2.4.3.5.4.1.3.1.9-.2 1.5Z"/></svg>Enviar pelo WhatsApp</button>
+        <p class="pedido-nota">A mensagem abre pronta. É só enviar.</p>
+      </div>
+    </div>
   </form>
 </div></section>
 <section class="bloco" id="contato"><div class="caixa onde">

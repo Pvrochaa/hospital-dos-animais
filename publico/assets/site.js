@@ -169,9 +169,10 @@
     const dias = $('[data-dias]', form), { data, hora } = noRio();
     for (let i = hora < fecha(data.getDay()) - 1 ? 0 : 1, n = 0; n < 6; i++, n++) {
       const d = new Date(data); d.setDate(d.getDate() + i);
-      const rot = i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : `${CURTO[d.getDay()]} ${d.getDate()}/${d.getMonth() + 1}`;
-      const l = el('label');
-      l.append(el('input', { type: 'radio', name: 'dia', value: `${DIAS[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1}` }), el('span', {}, rot));
+      const quando = i === 0 ? 'Hoje' : i === 1 ? 'Amanhã' : CURTO[d.getDay()];
+      const l = el('label'), s = el('span');
+      s.append(el('small', {}, quando), el('b', {}, String(d.getDate())));
+      l.append(el('input', { type: 'radio', name: 'dia', value: `${DIAS[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1}`, 'aria-label': `${DIAS[d.getDay()]}, ${d.getDate()}/${d.getMonth() + 1}`, ...(feriado(d) && { 'data-especial': '' }) }), s);
       dias.append(l);
     }
     const ARTIGO = { Consulta: 'uma consulta', Vacina: 'uma vacina', Exame: 'um exame', Ultrassom: 'um ultrassom', Castração: 'uma castração', Cirurgia: 'uma cirurgia' };
@@ -179,7 +180,13 @@
       const f = new FormData(form), dia = f.get('dia'), tutor = (f.get('tutor') || '').trim();
       return `Olá!${tutor ? ` Aqui é ${tutor}.` : ''} Gostaria de marcar ${ARTIGO[f.get('servico')]} para ${pet.especie === 'cao' ? 'o meu cão' : 'o meu gato'}${pet.nome ? ', ' + pet.nome : ''}.\n${dia ? `Dia de preferência: ${dia}.` : 'Pode ser o quanto antes.'}`;
     };
-    const previa = () => { $('[data-previa]').textContent = texto(); };
+    const poe = (sel, v) => { const e = $(sel, form); if (e.textContent !== v) e.textContent = v; };
+    const previa = () => {
+      const f = new FormData(form), dia = f.get('dia'), especial = $('input[name=dia]:checked', form).hasAttribute('data-especial');
+      poe('[data-resumo]', `${f.get('servico')} para ${pet.nome || (pet.especie === 'cao' ? 'o seu cão' : 'o seu gato')}`);
+      poe('[data-resumo-dia]', dia ? dia[0].toUpperCase() + dia.slice(1) + (especial ? '. Data especial: a equipe confirma se há atendimento.' : '') : 'O quanto antes');
+      $('[data-pedido]', form).dataset.pedido = pet.especie;
+    };
     form.addEventListener('input', previa);
     form.addEventListener('submit', (e) => { e.preventDefault(); window.open(ZAP + encodeURIComponent(texto()), '_blank', 'noopener'); });
     ouvintes.push(previa); previa();

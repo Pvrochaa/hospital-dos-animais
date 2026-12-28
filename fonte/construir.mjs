@@ -122,22 +122,31 @@ const avaliacoes = `
 </div></section>`;
 
 const marcar = `
-<section class="bloco salvia" id="agendar"><div class="caixa marcar">
-  <div class="cab"><h2>Prefere combinar antes?</h2><p>Alguns serviços podem ser marcados. Preencha e envie: a equipe confirma pelo WhatsApp.</p></div>
-  <form data-marcar>
-    <fieldset><legend>Serviço</legend><div class="chips">
-      ${['Consulta', 'Vacina', 'Exame', 'Ultrassom', 'Castração', 'Cirurgia'].map((s, i) => `<label><input type="radio" name="servico" value="${s}"${i === 0 ? ' checked' : ''}><span>${s}</span></label>`).join('')}
-    </div></fieldset>
-    <fieldset><legend>Pet</legend><div class="chips">
-      <label><input type="radio" name="especie-m" data-pet value="cao" checked><span>Cão</span></label><label><input type="radio" name="especie-m" data-pet value="gato"><span>Gato</span></label>
-    </div></fieldset>
-    <fieldset><legend>Dia</legend><div class="chips" data-dias><label><input type="radio" name="dia" value="" checked><span>O quanto antes</span></label></div></fieldset>
-    <div class="campos">
-      <label class="campo"><span>Nome do pet</span><input type="text" data-campo-nome maxlength="18" autocomplete="off"></label>
-      <label class="campo"><span>Seu nome</span><input type="text" name="tutor" maxlength="40" autocomplete="name"></label>
+<section class="bloco salvia" id="agendar"><div class="caixa">
+  <div class="cab"><h2>Prefere deixar marcado?</h2><p>Não é obrigatório, o atendimento é por ordem de chegada. Se quiser combinar antes, escolha abaixo e a equipe confirma.</p></div>
+  <form class="marcar" data-marcar>
+    <div class="marcar-campos">
+      <fieldset><legend>O que ele precisa?</legend><div class="opcoes tres">
+        ${['Consulta', 'Vacina', 'Exame', 'Ultrassom', 'Castração', 'Cirurgia'].map((s, i) => `<label><input type="radio" name="servico" value="${s}"${i === 0 ? ' checked' : ''}><span>${s}</span></label>`).join('')}
+      </div></fieldset>
+      <fieldset><legend>Quem vem?</legend><div class="rostos">
+        <label><input type="radio" name="especie-m" data-pet value="cao" checked><span>${foto('rosto-cao', 240, 240, '64px')}Cão</span></label>
+        <label><input type="radio" name="especie-m" data-pet value="gato"><span>${foto('rosto-gato', 240, 240, '64px')}Gato</span></label>
+      </div></fieldset>
+      <fieldset><legend>Qual dia é melhor?</legend><div class="opcoes dias" data-dias><label class="logo"><input type="radio" name="dia" value="" checked><span>O quanto antes</span></label></div></fieldset>
+      <div class="campos">
+        <label class="campo"><span>Nome do pet</span><input type="text" data-campo-nome maxlength="18" autocomplete="off"></label>
+        <label class="campo"><span>Seu nome</span><input type="text" name="tutor" maxlength="40" autocomplete="name"></label>
+      </div>
     </div>
-    <div class="previa"><span>Mensagem que será enviada</span><p data-previa>Olá! Gostaria de marcar uma consulta para o meu cão.</p></div>
-    <button class="bt" type="submit">${icone.zap}Enviar pelo WhatsApp</button>
+    <div class="pedido" data-pedido="cao">
+      <div class="pedido-fotos">${foto('marcar-cao', 900, 900, '(max-width:900px) 100vw, 420px')}${foto('marcar-gato', 900, 900, '(max-width:900px) 100vw, 420px')}</div>
+      <div class="pedido-verde">
+        <div aria-live="polite"><h3 data-resumo>Consulta para o seu cão</h3><p data-resumo-dia>O quanto antes</p></div>
+        <button class="bt claro" type="submit">${icone.zap}Enviar pelo WhatsApp</button>
+        <p class="pedido-nota">A mensagem abre pronta. É só enviar.</p>
+      </div>
+    </div>
   </form>
 </div></section>`;
 
