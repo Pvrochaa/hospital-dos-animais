@@ -1,12 +1,68 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
-    { "source": "/", "destination": "/site-v2/index.html" },
-    { "source": "/servicos", "destination": "/site-v2/servicos.html" },
-    { "source": "/quem-atendemos", "destination": "/site-v2/quem-atendemos.html" },
-    { "source": "/depoimentos", "destination": "/site-v2/depoimentos.html" },
-    { "source": "/duvidas", "destination": "/site-v2/duvidas.html" },
-    { "source": "/contato", "destination": "/site-v2/contato.html" },
-    { "source": "/assets/:path*", "destination": "/site-v2/assets/:path*" }
+    {
+      "source": "/",
+      "destination": "/site-v2/index.html"
+    },
+    {
+      "source": "/servicos",
+      "destination": "/site-v2/servicos.html"
+    },
+    {
+      "source": "/quem-atendemos",
+      "destination": "/site-v2/quem-atendemos.html"
+    },
+    {
+      "source": "/depoimentos",
+      "destination": "/site-v2/depoimentos.html"
+    },
+    {
+      "source": "/duvidas",
+      "destination": "/site-v2/duvidas.html"
+    },
+    {
+      "source": "/contato",
+      "destination": "/site-v2/contato.html"
+    },
+    {
+      "source": "/assets/:path*",
+      "destination": "/site-v2/assets/:path*"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "DENY"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
+        },
+        {
+          "key": "Strict-Transport-Security",
+          "value": "max-age=31536000; includeSubDomains"
+        },
+        {
+          "key": "Cross-Origin-Opener-Policy",
+          "value": "same-origin"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "default-src 'self'; script-src 'self' 'sha256-KWsf+KHl1ktDz/6RfXSU+35MaG6hvo9vGwFwUtXvwK8=' 'sha256-jS7SxrkDQkggHU8LFiwj/Q8yd2iXmKql3V2GTp33HKQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob:; media-src 'self' data: blob:; connect-src 'self'; frame-src https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests"
+        }
+      ]
+    }
   ]
 }
